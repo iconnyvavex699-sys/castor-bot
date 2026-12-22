@@ -1,5 +1,12 @@
 const { default: makeWASocket, useMultiFileAuthState, DisconnectReason } = require('@whiskeysockets/baileys')
 const pino = require('pino')
+const http = require('http')
+
+// Kufungua Port ili Render isiuwe bot
+http.createServer((req, res) => {
+  res.writeHead(200)
+  res.end('Castor Bot is running')
+}).listen(process.env.PORT || 3000)
 
 async function startBot() {
   const { state, saveCreds } = await useMultiFileAuthState('auth_info_baileys')
